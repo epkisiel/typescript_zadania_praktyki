@@ -1,0 +1,206 @@
+Zadanie 1.1
+
+pytanie 1
+Wywołania zwrócą kolejno wyniki:
+950
+950
+NaN
+
+pytanie 2
+Brak kontroli typów zmiennych przekazywanych do funkcji może powodować problemy takie jak błędy w kompilacji czy nieprawidłowe działanie aplikacji
+
+pytanie 3
+TypeScript kontrolowałby typy zmiennych dzięki czemu można byłoby uniknąć tych błędów
+
+
+Zadanie 1.2
+1. liczba stron w książce, by była zapisana jako liczba a nie napis
+2. liczba książek w bibliotece, by była zapisana jako liczba 
+3. liczba książek z danego gatunku jako numer, by ewentualnie można było wykonywać działania
+4. dostępność książki jako boolean, czyli dostępna lub niedostępna
+5. liczba książęk wypożyczonych lub niewypożyczonych jako liczba
+
+
+Zadanie 1.3
+
+1. JavaScript: projekt jest prosty, nie wymaga złożoności TypeScript
+
+2. TypeScript: bardzo duży projekt i kulku pracujących nad nim programistów, z TypeScript można uniknąć wielu błędów i zaoszczędzić czas gdyby wystąpiły
+
+3. JavaScript: aplikacja to tylko prototyp, nie potrzebne jest trudzenie się z Typeścript
+
+4. TypeScript: biblioteka będzie dokładniej i bezpieczniej funkcjonować
+
+5. TypeScript: ważne jest zachowanie odpowiednich typów danych
+
+
+Zadanie 2.1
+
+pytanie 1
+na systemach Unix trzeba dopisać sudo: sudo npm install -g typescript
+
+pytanie 2
+trzeba sprawdzić czy node.js jest poprawnie zainstalowany i zresetować terminal
+
+pytanie 3
+trzeba zresetować edytor lub sprawdzić ustawienia TypeScript w preferencjach
+
+pytanie 4
+przyczyn może być wiele, na przykład długi i złożony kod lub mało pamięci RAM
+
+
+Zadanie 2.2
+
+pytanie 1
+upewnić się podczas instalacji, że instalowane są takie same wersje
+
+pytanie 2
+stałe komunikowanie się ze sobą
+
+pytanie 3
+sprawdzenie ustawień i ich odpowiednie ustawienie
+
+pytanie 4
+odpowiednie dostosowanie go
+
+Zadanie 2.3
+Zainstalowanie ts-node oraz w celu automatyzacji procesów i konfiguracji projektu, stosować plik tsconfig.json
+
+
+Zadanie 3.1
+
+let a=100; ->number, ponieważ podana wartość jest liczbą i nie jest w cudzysłowie
+
+let b='TypeScript'; ->string, ponieważ podany został napis
+
+let c=[true, false, true]; ->tablica boolean, ponieważ podana tablica zawiera wartości true i false, prawda i fałsz
+
+let d={nazwa: 'Jan', wiek: 25}; ->obiekt zawierający zmienne o typach kolejno string i number
+
+let f; -> any, ponieważ nie została podana wartość, na której podstawie można byłoby określić typ zmiennej
+
+let g=[]; ->tablica any, ponieważ nie zawiera ona żadnej wartości
+
+let h=null; ->any, ponieważ nie zawiera żadnej wartości, dzięki której można byłoby nadać typ
+
+let i=undefined; ->any, ponieważ zmienna nie jest zdefiniowana
+
+
+Zadanie 3.2
+
+//Fragment 1
+let uzytkownik:{
+    imie: string,
+    wiek: number, 
+    email: string
+}={
+    imie:'Anna',
+    wiek: 28,
+    email: 'anna@email.com'
+};
+
+//Fragment 2
+let ceny=[100,200,300];
+ceny[0]=150;
+
+//Fragment 3
+function obliczRabat(cena: number, procent: number){
+    let rabat=cena*procent/100;
+    console.log(`Rabat wynosi: ${rabat}`);
+}
+
+//Fragment 4
+let produkty: string[]=['laptop','telefon'];
+produkty.push('1299');
+
+
+Zadanie 3.3
+
+function stworzProfil(imie: string, nazwisko: string, wiek: number, hobbies: string[]):{pelneImie: string, wiek: number,opis: string, hobbies: string[]}{
+    return{
+        pelneImie: imie+' '+nazwisko,
+        wiek: wiek,
+        opis: `Mam ${wiek} lat i interesuję się ${hobbies.join(',')}`,
+        hobbies: hobbies 
+    }
+}
+
+let profil =stworzProfil('Jan', 'Kowalski', 30, ['programowanie','gotowanie']);
+console.log(profil.pelneImie);
+
+
+Zadanie 4.1
+
+"target": "ES2018" ->określa, na którą wersję JavaScript nasz kod ma być kompilowany
+
+"module": "commonjs" ->określa sposób obsługiwania przez TypeScript importów i eksportów modułów, commonjs jest używane w Node.js
+
+"rootDir": "./source" ->wskazuje katalog z kodem żródłowym TypeScript, w tym przypadku to katalog source
+
+"outDir": "./build" ->określa gdzie mają być zapisywane skompilowane pliki JavaScript, wtym przypadku - w folderze build
+
+"strict": true -> ta opcja włącza wszystkie dostępne kontrole typu
+
+"removeComments": true ->powoduje usunięcie wszystkich komentarzy ze skompilowanych plików JavaScript, które były umieszczone w TypeScript
+
+"noEmitOnError": true ->kod nie skompiluje się do JavaScript, jeśli w kodzie jest błąd 
+
+"sourceMap": true ->pliki pozwalające debugować kod TypeScript zamiast JavaSript
+
+"include":["source/**/*"] -> wskazuje pliki do załączenia
+
+"exlude":["node_modules","build","tests/**/*"] ->wskazuje pliki do pominięcia
+
+pytanie 1
+"target": "ES2024"
+
+pytanie 2
+"module": "commonjs",
+
+pytanie 3
+"removeComments": false
+
+
+Zadanie 4.2
+katalogi dla:
+kodu żródłowego aplikacji: "./source"
+testów jednostkowych: "./tests"
+plików konfiguracyjnych: "./config"
+dokumentacji: "./documentation"
+skompilowanych plików JavaScript: "./dist"
+plików statycznych: "./statics"
+
+konfiguracja tsconfig.json:
+{
+"compileOptions":{
+"target":"ES2024",
+"module":"commonJS",
+"rootDir":"./source",
+"outDit":"./dist",
+"removeComments":true,
+"noEmitOnError":true,
+"strict":true
+}
+}
+taka konfiguracja, ponieważ jest ona podstawowa i dobra
+
+
+Zadanie 4.3
+
+problem 1
+"noEmitOnError": true ->kod się nie skompiluje do JavaScript jeśli w kodzie TypeScript jest błąd
+
+problem 2
+"removeComments":true ->usunie z plików JavaScript komentarze
+
+problem 3
+"sourceMap":true ->pozwala debugować TypeScript zamiast JavaScript
+
+problem 4
+"target":"ES2022" ->będzie można korzystać z nowszych funkcji, lecz starsze przeglądarki mogą tej wersji nie obsługiwać
+
+
+Zadanie 5.2
+Ustawię breakpointy przed rozpoczęciem każdej kolejnej pętli oraz przed każdym kolejnym wywołaniem instrukcji warunkowej if. Będę zwracać uwagę na wartości zmiennych. Problem polega na tym, że jest nieprawidłowo ustawiony warunek pętli for. Zaczyna się ona od i=1 a kończy na i równym długości tablicy, a powiina zaczynać się d i=0 a kończyć na i o jeden mniejszym od długości tablicy. Przez to była dodawana wartość tablicy, która nie istniała a suma przez to wynosiła NaN
+
+
