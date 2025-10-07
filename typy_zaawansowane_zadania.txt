@@ -1,0 +1,575 @@
+01. Zadanie 1
+
+type Samochod={
+    marka: string;
+    model: string;
+    rokProdukcji: number;
+    przebieg: number;
+};
+
+const samochod1: Samochod={
+    marka: 'Toyota',
+    model: 'Corolla',
+    rokProdukcji:2020,
+    przebieg:15000
+};
+
+const samochod2:Samochod={
+    marka:'BMW',
+    model:'X3',
+    rokProdukcji:2019,
+    przebieg: 45000
+};
+
+problemy z poprzednim kodem:
+powtarzająca się definicja struktury obiektu, konieczność powtarzania jej przy tworzeniu kolejnym obiektów; mniejsza czytelność kodu
+
+korzyści tego rozwiązania:
+bardziej przejrzysty kod i większa nad nim kontrola
+
+
+
+02. Zadanie 1
+
+type DaneKwadratu={typ: "kwadrat"; bok: number};
+type DaneKola={typ: "kolo"; promien: number};
+type DaneProstokata={typ: "prostokat"; dlugosc:number,szerokosc: number};
+type InnaFigura={typ:string;wartosc:number|{x:number,y:number}};
+type FiguraGeometryczna={figura:DaneKola|DaneKwadratu|DaneProstokata};
+
+function obliczPole(figura:FiguraGeometryczna):number|string{
+    if(figura.figura.typ=="kwadrat"){
+        return figura.figura.bok*figura.figura.bok;
+    }
+    else if(figura.figura.typ=="prostokat"){
+        return figura.figura.szerokosc*figura.figura.dlugosc;
+    }
+    else if(figura.figura.typ=="kolo"){
+        return figura.figura.promien*figura.figura.promien*Math.PI;
+    }
+    else{
+        return "Nie rozpoznano podanej figury";
+    }
+}
+
+let figury:FiguraGeometryczna={figura:{typ:"kwadrat",bok:2}};
+console.log("Kwadrat: "+obliczPole(figury));
+
+figury={figura:{typ:"kolo",promien:3}};
+console.log("Kolo: "+obliczPole(figury));
+
+figury={figura:{typ:"prostokat",dlugosc:5, szerokosc:4}};
+console.log("Prostokat: "+obliczPole(figury));
+
+
+
+02. Zadanie 2
+
+type PowiadomienieEmail={
+    typ:"email";
+    temat:string;
+    tresc:string;
+    odbiorca:string;
+};
+type PowiadomienieSMS={
+    typ:"SMS";
+    numerTelefonu:number;
+    tresc:string;
+};
+type PowiadomieniePush={
+    typ:"push";
+    tytul:string;
+    tresc:string;
+    url:string;
+};
+type Powiadomienie={
+    powiadomienie:PowiadomienieEmail|PowiadomieniePush|PowiadomienieSMS;
+};
+
+function wyslij1(wiadomosc:Powiadomienie){
+    if(wiadomosc.powiadomienie.typ=="email"){
+const testt=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if(testt.test(wiadomosc.powiadomienie.odbiorca){
+            console.log("Wysłano Email:");
+            console.log("Temat: "+wiadomosc.powiadomienie.temat);
+            console.log("Tresc: "+wiadomosc.powiadomienie.tresc);
+            console.log("Odbiorca: "+wiadomosc.powiadomienie.odbiorca);
+        }
+        else{
+            console.log("Podany Email ma nieprawidłowy format.");
+        }
+    }
+    if(wiadomosc.powiadomienie.typ=="SMS"){
+        if(wiadomosc.powiadomienie.numerTelefonu.toString().length==9){
+            console.log("Wysłano wiadomosc na numer:"+wiadomosc.powiadomienie.numerTelefonu);
+            console.log("Tresc: "+wiadomosc.powiadomienie.tresc);
+        }else{
+            console.log("Podano nieprawidłowy numer telefonu");
+        }
+    }
+    if(wiadomosc.powiadomienie.typ=="push"){
+        if(wiadomosc.powiadomienie.url.indexOf(".")>0&&wiadomosc.powiadomienie.url.indexOf(".")<wiadomosc.powiadomienie.url.length-1){
+            console.log("Wysłano powiadomienie push:");
+            console.log("Tytul: "+wiadomosc.powiadomienie.tytul);
+            console.log("Tresc: "+wiadomosc.powiadomienie.tresc);
+            console.log("URL: "+wiadomosc.powiadomienie.url);
+        }else{
+            console.log("Podany URL jest nieprawidłowy.");
+        }
+    }
+}
+
+
+
+02. Zadanie 3
+
+type PlatnascKarta={
+    sposobPlatnosci:"płatność kartą";
+    numerKarty:number,
+    CVV:string;
+    dataWaznosci:Date;
+    prowizja:0.5;
+};
+type PlatnoscBLIK={
+    sposobPlatnosci:"płatność BLIK";
+    kod:number;
+    prowizja:0;
+};
+type PlatnoscPrzelewem={
+    sposobPlatnosci:"płatność przelewem";
+    numerKonta:number;
+    tytulPrzelewu:string;
+    prowizja:0;
+};
+type PlatnoscPayPal={
+    sposobPlatnosci:"płatność PayPal";
+    emailUzytkownika:string;
+    prowizja:2.9;
+};
+type Platnosc={
+    typPlatnosci:PlatnascKarta|PlatnoscBLIK|PlatnoscPayPal|PlatnoscPrzelewem;
+};
+
+function platnosc(rodzajPlatnosci:Platnosc, kwota:number,saldo:number){
+    if(kwota<=saldo){
+        let prowizja=0;
+        const testt=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(rodzajPlatnosci.typPlatnosci.sposobPlatnosci=="płatność kartą"&&rodzajPlatnosci.typPlatnosci.numerKarty.toString().length==16&&rodzajPlatnosci.typPlatnosci.numerKarty.toString().length==3&&rodzajPlatnosci.typPlatnosci.dataWaznosci.toString()<Date().toString()){
+        console.log("Płatnośc powiodła się.");
+        saldo-=kwota;
+        prowizja=oblicznieProwizji(rodzajPlatnosci.typPlatnosci.prowizja, kwota);
+        console.log("Prowizja: "+prowizja);
+    }
+    else if(rodzajPlatnosci.typPlatnosci.sposobPlatnosci=="płatność BLIK"&&rodzajPlatnosci.typPlatnosci.kod.toString().length==6){
+        console.log("Płatnośc powiodła się.");
+        saldo-=kwota;
+        prowizja=oblicznieProwizji(rodzajPlatnosci.typPlatnosci.prowizja, kwota);
+        console.log("Prowizja: "+prowizja);
+    }
+    else if(rodzajPlatnosci.typPlatnosci.sposobPlatnosci=="płatność przelewem"&&rodzajPlatnosci.typPlatnosci.numerKonta.toString().length==26){
+        console.log("Płatnośc powiodła się.");
+        saldo-=kwota;
+        prowizja=oblicznieProwizji(rodzajPlatnosci.typPlatnosci.prowizja, kwota);
+        console.log("Prowizja: "+prowizja);
+    }
+    else if(rodzajPlatnosci.typPlatnosci.sposobPlatnosci=="płatność PayPal"&&testt.test(rodzajPlatnosci.typPlatnosci.emailUzytkownika)){
+        console.log("Płatnośc powiodła się.");
+        saldo-=kwota;
+        prowizja=oblicznieProwizji(rodzajPlatnosci.typPlatnosci.prowizja, kwota);
+        console.log("Prowizja: "+prowizja);
+    }else{
+        console.log("Płatność nie powiodła się.");
+    }}else{
+        console.log("Nie wystarczające środki na koncie. Transakcja nie powiodła się.");
+    }
+}
+function oblicznieProwizji(procentProwizji:number, kwota:number):number{
+    return (procentProwizji*kwota)/100;
+}
+function zwrot(saldo:number, kwota:number){
+    saldo+=kwota;
+}
+
+
+
+03. Zadanie 1
+
+type Readable={read():void};
+type Writable={write():void};
+type FileHandler=Readable&Writable;
+let file:FileHandler;
+file={
+    read():void{
+        console.log("Odczytywanie zawartości");
+    },
+    write():void{
+        console.log("Dopisywanie do pliku");
+    }
+};
+
+
+03. Zadanie 2
+type Product={
+    name:string; price:number
+};
+type Dicountable={
+    applyDiscount(percentage:number):void;
+}
+type Reviewable={reviews:string[]};
+type PremiumProduct=Product&Dicountable&Reviewable;
+let product:PremiumProduct={
+    name:"Notebook",
+    price:2,
+    applyDiscount(percentage:number):void{
+        this.price*=percentage/100;
+    },
+    reviews:["10/10","great"]
+}
+
+
+03. Zadanie 3
+
+type Playable={
+    play():void;
+}
+type Pausable={
+    pause():void;
+}
+type Seekable={
+    seek(position:number):void;
+}
+type Downloadable={
+    download():void;
+}
+type AudioFile=Playable&Pausable&Downloadable;
+type VideoFile=Playable&Pausable&Downloadable&Seekable;
+type StreamingContent=Playable&Pausable&Seekable;
+
+let movie:VideoFile={
+    play():void{let Play=true},
+    pause():void{let Play=false},
+    download():void{},
+    seek(position:number):void{}
+}
+let soundtract:AudioFile={
+    play():void{let Play=true},
+    pause():void{let Play=false},
+    download():void{},
+}
+let stream:StreamingContent={
+    play():void{let Play=true},
+    pause():void{let Play=false},
+    seek(position:number):void{}
+}
+
+
+
+04. Zadanie 1
+type Priority="low"|"medium"|"high";
+let taskPrority:Priority="medium";
+
+
+04. Zadanie 2
+type WeatherCondition="sunny"|"cloudy"|"rainy"|"snowy";
+type Temperature=-10|0|10|20|30;
+type WindDirection='N'|'NE'|'E'|"SE"|"S"|"SW"|"W"|"NW";
+let weatherReport:{weatherCondition:WeatherCondition, temperature:Temperature, windDirection:WindDirection}={
+    weatherCondition:"cloudy", temperature:10, windDirection:"NW"
+}
+
+
+
+04. Zadanie 3
+type ProductCategory="electronics"|"clothing"|"books"|"home";
+type PaymentMethod="card"|"paypal"|"blik"|"transfer";
+type OrderStatus="cart"|"paid"|"shipped"|"delivered"|"returned";
+type UserType="guest"|"registered"|"premium";
+function ProcessOrder(category:ProductCategory, payment:PaymentMethod, status:OrderStatus, user:UserType){
+    console.log("Kategoria produktu: "+category);
+    console.log("Metoda płatności: "+payment);
+    console.log("Status zamówienia: "+status);
+    console.log("Rodzaj użytkownika: "+user);
+}
+
+
+05. Zadanie 1
+function formatName(firstName:string|null, lastName:string|null):string{
+    if(firstName && lastName){
+        return firstName+" "+lastName;
+    }
+    return "Nieznane";
+}
+
+
+
+05. Zadanie 2
+
+function findUser(userID:number|null):{id:number,name:string,email:string}|null{
+    if(userID){
+        return {id:userID, name:"Jan",email:"jan@email.com"};
+    }
+    return null;
+}
+let user=findUser(0);
+if(user){
+    console.log(user.id)
+    console.log(user.name)
+    console.log(user.email)
+}else{
+    console.log("Nie znaleziono użytkownika")
+}
+
+user=findUser(2);
+if(user){
+    console.log(user.id)
+    console.log(user.name)
+    console.log(user.email)
+}else{
+    console.log("Nie znaleziono użytkownika")
+}
+
+
+
+05. Zadanie 3
+
+type AppSettings={
+    theme:"light"|"dark"|null;
+    language:string|null;
+    notifications:boolean|null;
+}
+function loadSettings():AppSettings|null{
+    let theme=null;
+    let language="pl";
+    let notifications=true;
+    return {theme:theme,language:language,notifications:notifications};
+}
+function applySettings(settings:AppSettings|null){
+    let theme:"light"|"dark"="light";
+    let language:string="en"
+    let notifications:boolean=true;
+    if(settings){
+        if(settings.theme)
+           theme=settings.theme;
+        if(settings.language)
+            language=settings.language;
+        if(settings.notifications!==null)
+            notifications=settings.notifications
+    }
+    console.log("Settings:");
+    console.log("Theme: "+theme)
+    console.log("Language: "+language);
+    if(notifications)
+        console.log("Notifications: ON");
+    else
+        console.log("Notifications: OFF");
+}
+
+
+
+
+
+06. Zadanie 1
+
+type User={
+    name:string;
+    address?:{
+        street?:string;
+        city?:string;
+    };
+};
+function getUserCity(user:User):string{
+    return user.address?.city || "Nieznane miasto";
+};
+
+
+
+
+06. Zadanie 2
+
+type AppConfing={
+    api:{
+        data?:{
+            user?:{
+                profile?:{
+                    name: string;
+                }
+            }
+        }
+    }
+    database?:{
+        connection?:{
+            host:string;
+            port:number;
+        }
+    }
+    log:{
+        user?:{
+            login:string;
+            password:string;
+
+        }
+    }
+}
+function initializeApp(app:AppConfing){
+    console.log("Profile name: "+(app.api.data?.user?.profile?.name || "Imię"));
+    console.log("Database connection:");
+    console.log("Host: "+(app.database?.connection?.host||"localhost"));
+    console.log("Port: "+(app.database?.connection?.port||"port"));
+    console.log("User login: "+(app.log.user?.login||"login"));
+    console.log("User password: "+(app.log.user?.password||"1234"));
+}
+
+
+
+06. Zadanie 3
+
+type ApiResponse<T>={};
+type BlogPost={
+    autor:{
+        userName:string;
+    }
+    comments?:{
+        comment?:[{
+            userName:string;
+            content:string;
+        }]
+    }
+}
+function processBlogPosts(post:BlogPost):ApiResponse<null|undefined>{
+    console.log(post.autor?.userName||"Nameless");
+    if(post.comments?.comment){
+        for(let i=0; i<post.comments?.comment?.length;i++){
+            console.log("Username: "+post.comments.comment[i]?.userName);
+            console.log("Username: "+post.comments.comment[i]?.content);
+        }
+    }
+}
+
+
+
+
+07. Zadanie 1
+type PartialUserProfile={
+    name?:string|null;
+    age?:number|null;
+    isActive?:boolean|null;
+}
+function createUserProfile(name:string|null, age:number|null, isActive:boolean|null):PartialUserProfile{
+    return {name:name??"Brak",age:age??1,isActive:isActive??false}
+}
+
+
+
+
+07. Zadanie 2
+
+type ServerConfig={
+    IP:string|null;
+    name:string|null;
+    port:number|null;
+}
+function startServer(ip:string|null,name:string|null,port:number|null):ServerConfig{
+    return {IP:ip??"000.000.0.0",name:name??"www.example.com",port:port??80}
+}
+
+
+
+07. Zadanie 3
+type Settings={
+    platnosc:string|null;
+    wysylka:string|null;
+    powiadomienia?:boolean|null;
+}
+function mergeSettings(ustawienia:Settings):Settings{
+    return {platnosc:ustawienia.platnosc??"przelew",wysylka:ustawienia.wysylka??"odbiór osobisty",powiadomienia:ustawienia.powiadomienia??false};
+}
+
+
+
+08. Zadanie 1
+
+function getInputValue(id:string):string{
+    let element=document.getElementById(id) as HTMLInputElement;
+    if(element&&element?.value)
+        return element.value;
+    return "Nie znaleziono elementu";
+}
+
+
+
+08. Zadanie 2
+
+function processFormElement(id:string,typ:"input"|"textarea"|"select"):{typ:string, wartosc:string, dodatkoweWlasciwosci?:[{nazwaWlasciwosci:string,wlasciwosc:unknown}]}|string{
+    let element=document.getElementById(id) as HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement;
+    if(element&&element instanceof HTMLInputElement&&element?.value){
+        return {typ:"input",wartosc:element.value}
+    }
+    else if(element&&element instanceof HTMLTextAreaElement&&element?.value){
+        return {typ:"textarea",wartosc:element.value, dodatkoweWlasciwosci:[{nazwaWlasciwosci:"placeholder",wlasciwosc:element.placeholder??""
+        }]}
+    }
+    else if(element&&element instanceof HTMLSelectElement&&element?.value){
+        return {typ:"select",wartosc:element.value, dodatkoweWlasciwosci:[{nazwaWlasciwosci:"index",wlasciwosc:element.selectedIndex}]}
+    }
+    else
+        return "Nie znaleziono elementu lub jest on nie poprawnego typu.";
+}
+
+
+
+
+
+09. Zadanie 1
+class WordDocument{
+    name:string="";
+    save(){};
+}
+
+function displayData(data:unknown){
+    if(data instanceof WordDocument)
+        console.log(data.name);
+    if(data&&(typeof data=='string'||Array.isArray(data)))
+        console.log(data.length);
+
+    if(data instanceof WordDocument)
+      data.save();
+
+    if(typeof data==='string')
+        return data.toUpperCase();
+}
+
+
+
+
+09. Zadanie 2
+
+interface TextDocument{
+    content:string;
+    wordCount:number;
+    save():void;
+}
+interface ImageDocument{
+    width:number;
+    height:number;
+    format:string;
+    compress():void;
+}
+function isTextDocument(obj:any):obj is TextDocument{
+    return typeof obj.content==="string"&&typeof obj.wordCount==='number'&&typeof obj.save()==='function';
+}
+function isImageDocument(obj:any):obj is ImageDocument{
+    return typeof obj.width==='number'&&typeof obj.height=='number'&&typeof obj.format==='string'&&typeof obj.compress()==='function';
+}
+function processDocument(doc:unknown):string{
+    if(isTextDocument(doc)){
+        doc.save();
+        return "Word count: "+doc.wordCount;
+    }
+    else if(isImageDocument(doc)){
+        doc.compress();
+        return "Height: "+doc.height+", width: "+doc.width;
+    }
+    else{
+        return "Program nie obsługuje takiego formatu"
+    }
+}
