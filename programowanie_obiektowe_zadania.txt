@@ -1,0 +1,1836 @@
+1. Zadanie 1
+
+obiekt 1: książka
+właściwości: nazwa, autor, ISBN
+metody: wypozyczenie
+
+obiekt 2: użytkownik
+właściwości: imie, nazwisko
+metody: wypożyczenia
+
+obiekt 3: wypożyczenia
+właściwości: data wypożyczenia, użytkownik, książka
+metody: kara za przetrzymanie książki, metoda do zwrotu
+
+obiekt 4: pracownik
+właściwości: imie, nazwisko, telefon
+metody: dodawanie książki
+
+
+1. Zadanie 2
+
+pytanie 1: każda operacja matematyczna byłaby funckją
+
+pytanie 2: klasa zawierałany metody wykonujące operacje matematyczne
+
+pytanie 3: 
+
+programowanie proceduralne:
+zalety: prosty w wykonaniu, nie rozbudowany
+wady: trudniejszy w utrzymaniu, możliwie mniej czytelny niż w programowaniu obiektowym
+
+programowanie obiektowe:
+zalety:bardziej czytelny kod, ułatwia go utrzymanie
+wady:bardziej złożona składnia
+
+pytanie 4: wybrałabym programowanie proceduralne, ponieważ byłby prostszy, a podstawowy kalkulator jest prostą aplikacją i nie wymaga zbyt złożonego kodu
+
+
+1. Zadanie 3
+
+pytanie 1: produkt, koszyk zakupowy, użytkownik, zamówienie, płatność, kategoria produktu
+
+pytanie 2:
+
+produkt:
+właściwości: nazwa, cena, kategoria, opis, dostępność
+metody: dodawanie do koszyka
+odpowiedzialności: przetrzymuje dane o produktach, które użytkownik może wsadzić do koszyka i kupić
+
+koszyk zakupowy:
+właściwości: produkty, ilość produktów
+metody: zamawianie
+odpowiedzialności: przetrzymuje produkty, które użytkownik wsadził do koszyka i może je kupić
+
+użytkownik:
+właściwości: nazwa użytkownika, hasło, użytkownika koszyk z zakupami
+metody:logowanie 
+odpowiedzialności: przetrzymuje dane o użytkowniku i umożliwia logowanie
+
+zamówienie:
+właściwości:produkty, cena
+metody:płatność
+odpowiedzialności:przetrzymuje informacje o zamówieniu
+
+płatność:
+właściwości: rodzaj płatności, kwota
+metody: weryfikacja
+odpowiedzialności:obsługuje płatność za zamówienie i ją weryfikuje
+
+kategoria produktu:
+właściwości: kategoria, ilość produktów w kategorii
+metody: dodawanie produktu do kategorii
+odpowiedzialności: zawiera nazwę kategorii i pozwala dodawać do niej produkty
+
+pytanie 3:
+obiekty produkt i kategoria współpracują by ułatwić użytkownikowi wyszukiwanie odpowiedniego produktu;
+obiekty zamówienie i płatność wspólpracują, by umożliwić zakow produktów;
+obiekty koszyk i produkt współpracują by umożliwić użytkownikowi dodawanie produktow do koszyka;
+obiekty koszyk i zamowienie współpracują by pobrać z koszyka produkty które mają być zamówione;
+
+pytanie 4: najbardziej powiązane są obiekty płatność i zamówienie, by było możliwe zamawianie rzeczy oraz produkt z koszykiem, by koszyk mógł przechowywać odpowiednie pradukty
+
+pytanie 5: takie podejście jest dużo czytelniejsze, łatwiejsze do zrozumienia i pomaga zachować porządek w kodzie 
+
+
+
+2. Zadanie 1
+
+class Car{
+    brand:string;
+    model:string;
+    year:number;
+    mileage:number;
+    constructor(brand:string, model:string,year:number,mileage:number){
+        this.brand=brand;
+        this.model=model;
+        this.year=year;
+        this.mileage=mileage;
+    }
+    displayinfo():string{
+        return this.brand+" "+this.model+" ("+this.year+") - "+this.mileage+" km";
+    }
+}
+
+
+
+2. Zadanie 2
+
+class Product{
+    name:string;
+    price:number;
+    stock:number;
+    category:string;
+    constructor(name:string,price:number,stock:number,category:string){
+        this.category=category;
+        this.price=price;
+        this.name=name;
+        this.stock=stock;
+    }
+
+    addStock(quantity:number):void{
+        if(quantity>0){
+            this.stock+=1;
+        }
+    }
+    sellProduct(quantity:number):boolean{
+        if(this.stock>=quantity&&quantity>0){
+            this.stock-=quantity;
+            return true;
+        }
+        return false;
+    }
+    applyDiscount(percentage:number):void{
+        if(percentage>0&&percentage<100){
+            this.price-=this.price*percentage/100;
+        }
+    }
+    getProductValue():number{
+        return this.price*this.stock
+    }
+}
+
+
+
+2. Zadanie 3
+
+class Employee{
+    firstName:string;
+    lastName:string;
+    position:string;
+    contractType:"full-time"|"part-time"|"contract";
+    hourlyRate:number;
+    hoursWorked:number;
+    constructor(firstName:string,lastName:string,position:string,contractType:string,hourlyRate:number,hoursWorked:number){
+        if(hourlyRate>0)
+            this.hourlyRate=hourlyRate;
+        else
+            this.hourlyRate=5;
+        if(hoursWorked>=0)
+            this.hoursWorked=hoursWorked;
+        else
+            this.hoursWorked=0;
+        this.firstName=firstName;
+        this.lastName=lastName;
+        if(contractType=="full-time"||contractType=="part-time"||contractType=="contract")
+            this.contractType=contractType;
+        else
+            this.contractType="full-time";
+        this.position=position;
+    }
+
+    calculateSalary():number{
+        if(this.contractType=="full-time"){
+            return (this.hourlyRate*this.hoursWorked)*1.2;
+        }
+        else if(this.contractType=="part-time"){
+            return this.hourlyRate*this.hoursWorked;
+        }
+        else if(this.contractType=="contract"){
+            return this.hourlyRate*this.hoursWorked-(this.hourlyRate*this.hoursWorked)*0.1;
+        }  return 0;
+    }
+    addWorkedHours(hours:number):void{
+        if(hours>0)
+            this.hoursWorked+=hours;
+    }
+    getFullName():string{
+        return this.firstName+" "+this.lastName;
+    }
+    promoteEmployee(newPosition:string,newHourlyRate:number):void{
+        if(newHourlyRate>0&&newPosition!=""){
+            this.hourlyRate=newHourlyRate;
+            this.position=newPosition;
+        }
+    }
+    generateEmployeeSummary():string{
+        return "Name: "+this.getFullName()+", position: "+this.position+", type of contract: "+this.contractType+", hourly rate: "+this.calculateSalary()+", worked hours: "+this.hoursWorked;
+    }
+}
+
+
+
+3. Zadanie 1
+
+let book1=new Book("Ferdynurke","Gombrowicz",290);
+let book2=new Book("Zbrodnia i kara","Dostojewski",340);
+let book3=new Book("Przedwiośnie","Żeromski",220);
+book1.readPages(40);
+book2.readPages(350);
+book3.readPages(100);
+console.log(book1.getProgress());
+console.log(book2.getProgress());
+console.log(book3.getProgress());
+
+console.log("typ book1: "+typeof book1);
+console.log("czy book1 to klasa Book: "+(book1 instanceof Book));
+
+
+
+3. Zadanie 2
+class Student{
+    name:string;
+    studentId:string;
+    grades:number[];
+    constructor(name:string,studentId:string){
+        this.name=name;
+        this.studentId=studentId;
+        this.grades=[];
+    }
+
+    addGrade(grade:number):void{
+        if(grade<1||grade>6){
+            throw new Error('Ocena musi być między 1 a 6');
+        }
+        this.grades.push(grade);
+    }
+    getAverage():number{
+        if(this.grades.length===0){
+            return 0;
+        }
+        const sum=this.grades.reduce((total,grade)=>total+grade,0);
+        return sum/this.grades.length;
+    }
+    getStatus():string{
+        const average=this.getAverage();
+        if(average>=4.5)
+            return "Wyróżniający";
+        if(average>=3.5)
+            return "Dobry";
+        if(average>=2)
+            return "Zadowalający";
+        return "Niezadowalający";
+    }
+}
+
+function findBestStudent(students:Student[]):Student|String{
+    students.sort((a,b)=>b.getAverage() - a.getAverage())
+    let bestStudent=students[0]
+    return bestStudent??"Brak uczniów";
+}
+
+function filterByStatus(students:Student[],status:string):Student[]|String{
+    let filteredStudents=[];
+    for(let i=0;i<students.length;i++){
+        if(students[i]?.getStatus()===status){
+            filteredStudents.push(students[i]);
+        }
+    }
+
+    return filteredStudents||"Nie znaleziono uczniów"
+}
+function raport(student:Student):void{
+    console.log("Imie: "+student.name);
+    console.log("Średnia ocen: "+student.getAverage())
+    console.log("Status ucznia: "+student.getStatus());
+}
+
+let student1=new Student("Anna", "1");
+student1.addGrade(5); student1.addGrade(4); student1.addGrade(6); 
+
+let student2=new Student("Bartosz", "2");
+student2.addGrade(3); student2.addGrade(3); student2.addGrade(6);
+
+let student3=new Student("Celina", "3");
+student3.addGrade(1); student3.addGrade(2); student3.addGrade(3); student3.addGrade(2);
+
+let student4=new Student("Jan", "4");
+student4.addGrade(5); student4.addGrade(2); student4.addGrade(1); student4.addGrade(4);  
+
+let student5=new Student("Maja", "5");
+student5.addGrade(1); student5.addGrade(1); student5.addGrade(1); student5.addGrade(1);
+
+console.log("Najlepszy uczen: ");
+let najlepszy=findBestStudent([student1,student2,student3,student4,student5]);
+if(najlepszy instanceof Student)
+    console.log(najlepszy.name)
+else
+    console.log(najlepszy)
+
+console.log("Uczniowie o niezadowalajacym statusie: ");
+let niezadowalajacy=filterByStatus([student1,student2,student3,student4,student5],"Niezadowalający");
+if(niezadowalajacy instanceof Student){
+    for(let x=0;x<niezadowalajacy.length;x++){
+        console.log(niezadowalajacy.name)
+    }
+}
+else
+    console.log(niezadowalajacy)
+
+console.log("");
+console.log("Raport o uczniu: ")
+raport(student1)
+
+
+
+
+
+3. Zadanie 3
+
+function processCheckout(cart:any):void{
+    if(cart instanceof ShoppingCart){
+        console.log("Szczegóły zamówienia: ");
+        for(let i=0;i<cart.items.length;i++){
+            console.log(cart.items[i]?.name+", cena: "+cart.items[i]?.price+", ilość: "+cart.items[i]?.quantity)
+        }
+    }
+    else
+        console.log("Błąd: Nie znaleziono koszyka")
+}
+
+function findExpensiveCart(carts:any[]):ShoppingCart|null{
+    let filteredCarts=[]
+    for(let i=0;i<carts.length;i++){
+        if(carts[i] instanceof ShoppingCart)
+            filteredCarts.push(carts[i])
+    }
+    if(filteredCarts.length>=1){
+        filteredCarts.sort((a,b)=>b.getTotalValue() - a.getTotalValue())
+        return filteredCarts[0]
+    }
+    else
+        return null
+}
+
+let koszyk1=new ShoppingCart("1")
+koszyk1.addItem("Podręcznik",40,1); koszyk1.addItem("Zeszyt",5,4); koszyk1.addItem("Ołówek",2,3); koszyk1.addItem("Ćwiczenia",30,1); koszyk1.addItem("Gumka",2,3)
+
+let koszyk2=new ShoppingCart("2")
+koszyk2.addItem("Kredki",10,2); koszyk2.addItem("Długopis",2,10); koszyk2.addItem("Pędzel",4,3); koszyk2.addItem("Farby",15,2)
+
+let koszyk3=new ShoppingCart("3")
+koszyk3.addItem("Kubek",20,1); koszyk3.addItem("Torebka",100,1); koszyk3.addItem("Nożyczki",6,2); koszyk3.addItem("UNO",15,2)
+
+processCheckout(koszyk2);
+console.log("")
+processCheckout("koszyk")
+console.log("")
+
+let expensiveCart=findExpensiveCart([koszyk2,koszyk1,koszyk3])
+if(expensiveCart!==null){
+    console.log(expensiveCart.customerId)
+}else
+    console.log("Nie znaleziono koszyka")
+
+expensiveCart=findExpensiveCart([2,koszyk2,"koszyk"])
+if(expensiveCart!==null){
+    console.log(expensiveCart.customerId)
+}else
+    console.log("Nie znaleziono koszyka")
+
+expensiveCart=findExpensiveCart(["koszyk",1,4,3])
+if(expensiveCart!==null){
+    console.log(expensiveCart.customerId)
+}else
+    console.log("Nie znaleziono koszyka")
+
+
+
+
+
+04. Zadanie 1
+
+class Document{
+    readonly id:string;
+    readonly title:string;
+    content:string;
+    lastModified:Date;
+    tags?:string[];
+    constructor(id:string,title:string,content:string){
+        this.id=id;
+        this.title=title;
+        this.content=content;
+        this.lastModified=new Date()
+    }
+
+    updateContent(newContent:string):void{
+        if(newContent){
+            this.content=newContent;
+            this.lastModified=new Date();
+        }
+    }
+    addTag(tag:string):void{
+        this.tags=[]
+        if(tag)
+            this.tags?.push(tag)
+    }
+}
+
+
+
+
+
+04. Zadanie 2
+
+class User{
+    readonly id:number;
+    readonly email:string;
+    username:string;
+    displayName?:string;
+    profilePicture?:string;
+    isActive:boolean;
+    readonly registrationDate:Date;
+    lastLogin?:Date;
+    constructor(id:number,email:string,username:string){
+        if(!email.includes('@')){
+            throw new Error("Podany email jest nieprawidłowy.");
+        }
+        if(username.trim().length<3){
+            throw new Error("Nazwa użytkownika musi mieć conajmniej 3 znaki.")
+        }
+        this.id=id;
+        this.email=email;
+        this.username=username;
+        this.isActive=true;
+        this.registrationDate=new Date();
+    }
+
+    updateUsername(newUsername:string):void{
+        if(newUsername.trim().length<3){
+            throw new Error("Nazwa użytkownika musi mieć conajmniej 3 znaki.")
+        }
+        this.username=newUsername;
+    }
+    deactivateAccount():void{
+        this.isActive=false;
+    }
+    recordLogin():void{
+        this.lastLogin=new Date();
+    }
+    setDisplayName(name:string):void{
+        this.displayName=name;
+    }
+}
+
+let u1=new User(1,"em@il.com","Ania");
+let u2=new User(2,"email@email.com","Jan")
+let u3=new User(3,"user@email.com","Anonim")
+
+u2.deactivateAccount();
+u3.recordLogin();
+u3.updateUsername("Anonimowy")
+u1.setDisplayName("Aniaa")
+
+
+
+
+04. Zadanie 3
+
+class Order{
+    readonly orderId:string;
+    readonly customerId:string;
+    readonly items:{name:string,price:number,quantity:number}[];
+    readonly totalAmount:number;
+    status:'pending'|"confirmed"|"shipped"|"delivered"|"canceled";
+    readonly orderDate:Date;
+    shippingAddress?:string;
+    trackingNumber?:string;
+    deliveryDate?:Date;
+    notes?:string;
+    constructor(orderId:string,customerId:string,items:{name:string,price:number,quantity:number}[]){
+        if(items){
+            for(let i=0;i<items.length;i++){
+                if(items[i]!?.price<0)
+                    throw new Error("Cena nie może być ujemna.")
+            }
+            this.orderId=orderId;
+            this.customerId=customerId;
+            this.items=items;
+            this.status="pending";
+            this.orderDate=new Date();
+            let totalAmount=0;
+            for(let i=0;i<items.length;i++){
+                totalAmount+=items[i]!.price
+            }
+            this.totalAmount=totalAmount
+        }
+        else throw new Error("Lista przedmiotów nie może być pusta.")
+    }
+
+    confirmOrder():void{
+        if(this.status!="canceled"){
+            if(this.status=="pending")
+                this.status="confirmed"
+       }
+    }
+    shipOrder(trackingNumber:string,shippingAddress:string):void{
+        if(this.status!="canceled"){
+            if(this.status=="confirmed"){
+                this.status="shipped";
+                this.trackingNumber=trackingNumber;
+                this.shippingAddress=shippingAddress;
+        }}
+    }
+    deliverOrder():void{
+        if(this.status!="canceled"){
+            if(this.status=="shipped"){
+                this.status="delivered";
+                this.deliveryDate=new Date();
+        }}
+    }
+    cancelOrder(reason?:string):void{
+        if(this.canBeCanceled()){
+            this.status="canceled";
+            this.notes=reason||""
+        }
+    }
+    canBeCanceled():boolean{
+        if(this.status=="canceled"||this.status=="delivered")
+            return false
+        return true
+    }
+    getOrderSummary():string{
+        return this.notes||""
+    }
+    addNote(note:string):void{
+        this.notes=note;
+    }
+}
+
+let order=new Order("1","1",[{name:"notebook",price:5,quantity:3},{name:"pencil",price:2,quantity:5}]);
+console.log("Total amount: "+order.totalAmount)
+console.log("Date: "+order.orderDate)
+console.log("Status: "+order.status)
+
+order.confirmOrder();
+console.log("Status: "+order.status)
+
+order.deliverOrder();
+console.log("Status: "+order.status)
+
+order.shipOrder("tracking number","adres");
+console.log("Status: "+order.status)
+
+order.deliverOrder();
+console.log("Status: "+order.status)
+
+order.cancelOrder();
+console.log("Status: "+order.status)
+
+
+
+
+
+05. Zadanie 1
+
+class Counter{
+    private _value:number;
+    private _maxValue:number;
+    constructor(maxValue:number=100){
+        this._maxValue=maxValue;
+        this._value=0;
+    }
+    increment():void{
+        if(this._value+1<this._maxValue)
+            this._value+=1;
+    }
+    decrement():void{
+        if(this._value-1>=0)
+            this._value-=1;
+    }
+    reset():void{
+        this._value=0;
+    }
+    getValue():number{
+        return this._value;
+    }
+    getMaxValue():number{
+        return this._maxValue;
+    }
+}
+
+let counter=new Counter(150)
+console.log(counter.getMaxValue());
+counter.decrement()
+console.log(counter.getValue())
+counter.increment(); counter.increment();
+console.log(counter.getValue());
+counter.reset();
+console.log(counter.getValue())
+
+const counter2=new Counter();
+console.log("2: "+counter2.getMaxValue())
+
+
+
+
+
+05. Zadanie 2
+
+
+class PasswordManager{
+    private _hashedPassword:string;
+    private _attemptCount:number;
+    private _isLocked:boolean;
+    private _maxAttempts:number;
+    constructor(password:string){
+        this._hashedPassword=password;
+        this._maxAttempts=3;
+        this._isLocked=false;
+        this._attemptCount=0;
+    }
+
+    verifyPassword(password:string):boolean{
+        if(!this._isLocked){
+            if(password===this._hashedPassword){
+                this._resetAttempts();
+                return true}
+            else{
+                this._attemptCount+=1;
+                if(this._attemptCount==3)
+                    this._lockAccount();
+                return false;
+            }
+        }
+        return false;
+    }
+    changePassword(oldPassword:string,newPassword:string):boolean{
+        if(oldPassword===this._hashedPassword){
+            this._hashPassword(newPassword);
+            return true;
+        }
+        else return false;
+    }
+    isAccountLocked():boolean{
+        if(this._isLocked)
+            return true
+        return false;
+    }
+    unlock(masterKey:string):boolean{
+        if(masterKey=="ADMIN123"){
+            this._isLocked=false;
+            this._resetAttempts();
+            return true
+        }
+        return false;
+    }
+
+    private _hashPassword(password:string):string{
+        this._hashedPassword=password
+        return this._hashedPassword
+    }
+    private _lockAccount():void{
+        this._isLocked=true;
+    }
+    private _resetAttempts():void{
+        this._attemptCount=0;
+    }
+}
+
+
+
+
+
+05. Zadanie 3
+
+
+class BankAccount{
+    private readonly _accountNumber:string;
+    private _balance:number;
+    private _overdraftLimit:number;
+    private _transactionHistory:{type:"deposit"|"withdrawal"|"transfer", amount:number, date:Date, description?:string}[];
+    private _dailyWithdrawalLimit:number;
+    private _lastTransactionDate?:Date;
+    private _todaysWithdrawals:number;
+    constructor(accountNumber:string,balance:number,overdraftLimit:number=0,dailyLimit:number=1000){
+        this._accountNumber=accountNumber;
+        this._balance=balance;
+        this._overdraftLimit=overdraftLimit;
+        this._dailyWithdrawalLimit=dailyLimit;
+        this._transactionHistory=[];
+        this._todaysWithdrawals=0;
+        //let interval=setInterval(this._checkDailyReset,1000)
+    }
+
+    deposit(amount:number):boolean{
+        this._balance+=amount;
+        return true;
+    }
+    withdraw(amount:number):boolean{
+        if(this._canWithdraw(amount)){
+            this._balance-=amount;
+            this._lastTransactionDate=new Date()
+            this._transactionHistory.push({type:"withdrawal",amount:amount,date:this._lastTransactionDate})
+            this._updateDailyWithdrawals(amount)
+            return true
+        }
+        return false
+    }
+    transfer(targetAccount:BankAccount, amount:number):boolean{
+        if(this._validateAmount(amount))
+        {
+            this._balance-=amount
+            targetAccount._balance+=amount
+            targetAccount._recordTransaction("tarnsfer",amount,"do")
+            this._recordTransaction("transfer",amount,"z")
+            return true;
+        }
+        return false;
+    }
+    getBalance():number{
+        return this._balance;
+    }
+    getAvailableBalance():number{
+        return this._balance+this._overdraftLimit;
+    }
+
+    getAccountNumber():string{
+        return this._accountNumber;
+    }
+    getTransactionHistory(days?:number):any[]{
+        if(!days)
+            days=30
+        let transactionHistory=[];
+        let date=new Date();
+        for(let i=this._transactionHistory.length-1;i>=0;i--){
+            if(this._transactionHistory[i]?.date!?.getDay()>=date.getDay()-30){
+                transactionHistory.push(this._transactionHistory[i])
+            }
+        }
+        return transactionHistory;
+    }
+    getDailyWithdrawalRemaining():number{
+        return this._dailyWithdrawalLimit-this._todaysWithdrawals;
+    }
+    getAccountSummary():string{
+        return "Numer konta: "+this._accountNumber+", saldo: "+this._balance+", ostatnia transakcja: "+this._lastTransactionDate+", wykorzystanie dziennego limitu wypłat: "+this._todaysWithdrawals+"/"+this._dailyWithdrawalLimit;
+    }
+
+    private _validateAmount(amount:number):boolean{
+        if(amount<=this._overdraftLimit+this._balance)
+            return true;
+        return false;
+    }
+    private _canWithdraw(amount:number):boolean{
+        if(this._validateAmount(amount)&&this._dailyWithdrawalLimit-this._todaysWithdrawals>=amount)
+            return true;
+        return false;
+    }
+    private _recordTransaction(type:string,amount:number,description?:string):void{
+        if(type=="deposit"||type=="withdrawal"||type=="transfer"){
+            const date=new Date()
+            this._transactionHistory.push.apply({type:type,amount:amount,date:date,description:description??""})
+        }
+    }
+    private _updateDailyWithdrawals(amount:number):void{
+        if(amount>0)
+            this._todaysWithdrawals+=amount;
+    }
+    private _checkDailyReset():void{
+        if(Date.prototype.getHours()==0&&Date.prototype.getMinutes()==0)
+            this._todaysWithdrawals=0;
+    }
+    private _calculateInterest():number{
+        if(this._balance>0){
+            return this._balance/100
+        }
+        return 0
+    }
+}
+
+
+let account=new BankAccount("1",3000,200);
+let account2=new BankAccount("2",200,0,500)
+
+let operacje=account.transfer(account2,400);
+console.log(operacje);
+
+console.log(account.getAccountSummary())
+console.log(account2.getAccountSummary())
+
+account2.deposit(1500);
+console.log(account2.getAccountSummary())
+
+console.log(account2.getAccountNumber())
+console.log(account2.getAvailableBalance())
+
+console.log("")
+console.log(account.getAccountNumber())
+operacje=account.withdraw(5000)
+console.log(operacje)
+console.log(account.getAccountSummary())
+
+console.log("")
+operacje=account.withdraw(500)
+console.log(operacje)
+console.log(account.getAccountSummary())
+console.log(account.getDailyWithdrawalRemaining())
+
+account.transfer(account2,100)
+console.log("")
+console.log(account.getAccountSummary())
+console.log(account2.getAccountSummary())
+let historia=account.getTransactionHistory()
+
+for(let x=0; x<historia.length;x++){
+    if(historia[x]){
+        console.log("typ: "+historia[x].typ+", kwota: "+historia[x].amount+", opis: "+historia[x].description)
+    }
+}
+
+
+
+
+06. Zadanie 1
+
+class Student{
+    public isActive:boolean;
+    public readonly enrollmentDate:Date;
+    constructor(
+        public readonly id:number,
+        public firstName:string, 
+        public lastName:string, 
+        private email:string){
+            this.isActive=true;
+            this.enrollmentDate=new Date();
+    }
+
+    getFullName():string{
+        return `${this.firstName} ${this.lastName}`;
+    }
+    getEmail():string{
+        return this.email;
+    }
+}
+
+
+
+
+
+06. Zadanie 2
+
+class Product{
+    public name:string;
+    private stock:number;
+    private price:number;
+    public readonly createdAt:Date;
+    constructor(public readonly id:string, name:string, price:number, public readonly category:string, stock:number){
+        if(name==""){
+            throw new Error("Nazwa nie może być pusta")
+        }
+        if(stock<0){
+            throw new Error("Stan magazynowy nie może być ujemny")
+        }
+        if(price<=0){
+            throw new Error("Cena musi byc większa od 0")
+        }
+        this.name=name;
+        this.price=price;
+        this.stock=stock;
+        this.createdAt=new Date();
+    }
+
+    getPrice():number{
+        return this.price
+    }
+    getStock():number{
+        return this.stock
+    }
+    updatePrice(newPrice:number):void{
+        if(newPrice>0)
+            this.price=newPrice
+    }
+    addStock(quantity:number):void{
+        this.stock+=quantity
+    }
+    reduceStock(quantity:number):boolean{
+        if(quantity>this.stock)
+            return false
+        this.stock-=quantity
+        return true
+    }
+}
+
+let produkt1=new Product("1","zeszyt",4,"artykuły szkolne",100)
+let produkt2=new Product("2","farby",15,"artykuły szkolne",40)
+
+produkt1.updatePrice(5)
+console.log(produkt1.getPrice())
+produkt2.addStock(13)
+console.log(produkt2.getStock())
+produkt2.reduceStock(12)
+console.log(produkt2.getStock())
+produkt1.reduceStock(198)
+console.log(produkt1.getStock())
+
+
+
+
+
+06. Zadanie 3
+
+class Room{
+    private isAvailable:boolean;
+    constructor(public readonly roomNumber:string, 
+        public readonly type:"single"|"double"|"suite", 
+        private pricePerNight:number, 
+        public readonly maxOccupancy:number,
+        public readonly amenites:string[]
+    ){
+        this.isAvailable=true;
+    }
+
+    getPricePerNight():number{
+        return this.pricePerNight;
+    }
+    setAvailability(available:boolean):void{
+        this.isAvailable=available
+    }
+    isRoomAvailable():boolean{
+        return this.isAvailable
+    }
+    getRoomInfo():string{
+        return "Numer pokoju: "+this.roomNumber+", typ: "+this.type+", maksymalna liczba osób: "+this.maxOccupancy+", udogodnienia: "+this.amenites+", cena za noc: "+this.pricePerNight;
+    }
+}
+
+class Reservation{
+    public readonly checkInDate:Date;
+    public readonly checkOutDate:Date;
+    public numberOfGuests:number;
+    private readonly totalAmount:number;
+    constructor(public readonly reservationId:string, 
+        public guestName:string, 
+        private readonly room:Room,
+        numberOfGuests:number,
+        private status:"confirmed"|"checked-in"|"checked-out"|"cancelled",
+        checkInDate:Date,
+        checkOutDate:Date
+    ){
+        if(numberOfGuests>room.maxOccupancy)
+            throw new Error("Za duża liczba gości na ten pokój.")
+        if(checkInDate>checkOutDate)
+            throw new Error("Nie prawidłowe daty.")
+        if(room.isRoomAvailable()==false)
+            throw new Error("Ten pokój jest już zajęty")
+        this.checkInDate=checkInDate;
+        this.checkOutDate=checkOutDate;
+        this.numberOfGuests=numberOfGuests;
+        let checkOut=this.checkOutDate.getDay()
+        let checkIn=this.checkInDate.getDay()
+        let between=checkOut-checkIn
+        this.totalAmount=between*room.getPricePerNight()
+        room.setAvailability(false)
+    }
+
+    getTotalAmount():number{
+        return this.totalAmount;
+    }
+    getStatus():string{
+        return this.status
+    }
+    checkIn():boolean{
+        if(this.status=="confirmed"){
+            this.status="checked-in"
+            return true
+        }
+        return false
+    }
+    checkOut():boolean{
+        if(this.status=="checked-in"){
+            this.status="checked-out"
+            this.room.setAvailability(true)
+            return true
+        }
+        return false;
+    }
+    cancel():boolean{
+        if(this.status=="confirmed"){
+            this.status="cancelled"
+            this.room.setAvailability(true)
+            return true;
+        }
+        return false
+    }
+    extendStay(newCheckOut:Date):boolean{
+        return false
+    }
+    getReservationSummary():string{
+        return "Numer rezerwacji: "+this.reservationId+", zarezerwowany pokój: "+this.room.roomNumber+", imię gościa: "+this.guestName+", liczba gości: "+this.numberOfGuests+", status rezerwacji: "+this.status+ ", data zameldowania: "+this.checkInDate+", data wymeldowania: "+this.checkOutDate+", cena za pobyt: "+this.totalAmount;
+    }
+}
+
+let room1=new Room("1","single",200,1,["none"])
+let room2 =new Room("2","double",300,2,["none"])
+
+let reservation1=new Reservation("1", "Anna",room1,1,"confirmed",new Date(),new Date())
+let reservation2=new Reservation("2","Beata",room2,2,"confirmed",new Date(),new Date())
+
+console.log(room1.getRoomInfo())
+console.log(room2.getRoomInfo())
+
+console.log(reservation1.getReservationSummary())
+console.log(reservation2.getReservationSummary())
+
+console.log(room2.isRoomAvailable())
+reservation2.cancel()
+console.log(reservation2.getStatus())
+console.log(room2.isRoomAvailable())
+
+reservation1.checkIn()
+console.log(reservation1.getStatus())
+
+console.log(room1.isRoomAvailable())
+
+reservation1.checkOut()
+console.log(reservation1.getStatus())
+
+console.log(room1.isRoomAvailable())
+
+
+
+
+07. Zadanie 1
+
+class Person{
+    private _firstName:string;
+    private _lastName:string;
+    private _age:number;
+    constructor(firstName:string,lastName:string,age:number){
+        this._firstName=firstName;
+        this._lastName=lastName;
+        this._age=age
+        if(firstName=="")
+            this._firstName="Name"
+        if(lastName=="")
+            this._lastName="LastName"
+        if(age<0||age>120)
+            this._age=1
+    }
+
+    get firstName(){
+        return this._firstName
+    }
+    set firstName(firstName:string){
+        if(firstName!="")
+            this._firstName=firstName
+    }
+
+    get lastName(){
+        return this._lastName
+    }
+    set lastName(lastName:string){
+        if(lastName!="")
+            this._lastName=lastName
+    }
+
+    get age(){
+        return this._age
+    }
+    set age(age:number){
+        if(age>0&&age<120)
+            this._age=age
+    }
+}
+
+let person=new Person("Imie","Nazwisko",20)
+console.log(person.firstName+" "+person.lastName+", "+person.age)
+
+person.firstName=""
+person.lastName=""
+person.age=-1
+console.log(person.firstName+" "+person.lastName+", "+person.age)
+
+person.firstName="Jan"
+person.lastName="Nowak"
+person.age=40
+console.log(person.firstName+" "+person.lastName+", "+person.age)
+
+let person2=new Person("","",-10)
+console.log(person2.firstName+" "+person2.lastName+", "+person2.age)
+
+
+
+
+07. Zadanie 2
+
+class TemperatureSensor{
+    private _celcius:number;
+    private _fahrenheit?:number;
+    private _kelvin?:number;
+    constructor(celcius:number){
+        this._celcius=celcius
+        if(celcius<273.15)
+            this._celcius=273.15
+    }
+
+    get celcius():number{
+        return this._celcius
+    }
+    set celcius(celcius:number){
+        this._celcius=celcius
+        if(celcius<273.15)
+            this._celcius=273.15
+    }
+
+    get fahrenheit():number|null{
+        if(this._fahrenheit)
+            return this._fahrenheit
+        return null
+    }
+    set fahrenheit(temperature:number){
+        this._fahrenheit=this._celcius*9/5+32
+    }
+
+    get kelvin():number|null{
+        if(this._kelvin)
+            return this._kelvin
+        return null
+    }
+    set kelvin(temperature:number){
+        this._kelvin=this._celcius+273.15
+    }
+
+    get isFreezing():boolean{
+        if(this._celcius<=0)
+            return true;
+        return false;
+    }
+    get isBoiling():boolean{
+        if(this._celcius>=100)
+            return true;
+        return false;
+    }
+    get temperatureDescription():string{
+        if(this._celcius<0)
+            return "Bardzo zimno"
+        else if(this._celcius>=0&&this._celcius<=15)
+            return "Chłodno"
+        else if(this._celcius>15&&this._celcius<=25)
+            return "Umiarkowanie"
+        else if(this._celcius>25&&this._celcius<=35)
+            return "Ciepło"
+        else 
+            return "gorąco"
+    }
+
+    getTemperatureInScale(scale:'C'|'F'|'K'):number|null{
+        if(scale='C'){
+            return this._celcius
+        }
+        else if(scale='F'){
+            return this._celcius*9/5+32
+        }
+        else if(scale='K'){
+            return this._celcius+273.15
+        }
+        else
+            return null
+    }
+    setTemperatureInScale(value:number, scale:'C'|'F'|'K'):void{
+        if(scale='C'){
+            this._celcius=value;
+        }
+        else if(scale='F'){
+            this._fahrenheit=value*9/5+32
+        }
+        else if(scale='K'){
+            this._kelvin=value+273.15
+        }
+    }
+}
+
+
+
+
+
+07. Zadanie 3
+
+class UserProfile{
+    private _username:string;
+    private _email:string;
+    private _password:string;
+    private _birthDate:Date;
+    private _profilePicture:string;
+    private _isActive:boolean;
+    private _lastLogin:Date;
+    private _loginAttempts:number;
+    private _isBlocked:boolean
+    constructor(username:string,email:string,password:string,birthDate:Date,picture:string){
+        if(username.length>20||username.length<3||username.includes('!')||username.includes('@')||username.includes('#')||username.includes('$')||username.includes('%')||username.includes('^')||username.includes('&')||username.includes('*')||username.includes('(')||username.includes(')')||username.includes('-')||username.includes('+')||username.includes('=')||username.includes(',')||username.includes('.')||username.includes('<')||username.includes('>')||username.includes('/')||username.includes('?')||username.includes('\\')||username.includes('|')||username.includes('[')||username.includes(']')||username.includes('{')||username.includes('}')||username.includes(';')||username.includes(':')||username.includes('\'')||username.includes('"')||username.includes('`')||username.includes('~')){
+            throw new Error("Nie prawidłowa długość nazwy użytkownika")
+        }
+        if(!this._validateEmail(email)){
+            throw new Error("Nie prawidlłowy adres email")
+        }
+        const today=new Date()
+        if(birthDate>today||birthDate.getFullYear()<13)
+            throw new Error("Nieprawidłowa data urodzin")
+        if(!this._isValidURL)
+            throw new Error("Nieprawidłowy URL")
+        if(password.length<8)
+            throw new Error()
+        this._isActive=true;
+        this._lastLogin=today;
+        this._loginAttempts=0;
+        this._username=username
+        this._birthDate=birthDate
+        this._email=email
+        this._password=password
+        this._profilePicture=picture
+        this._isBlocked=false
+    }
+
+    set username(username:string){
+        if(username.length>20||username.length<3||username.includes('!')||username.includes('@')||username.includes('#')||username.includes('$')||username.includes('%')||username.includes('^')||username.includes('&')||username.includes('*')||username.includes('(')||username.includes(')')||username.includes('-')||username.includes('+')||username.includes('=')||username.includes(',')||username.includes('.')||username.includes('<')||username.includes('>')||username.includes('/')||username.includes('?')||username.includes('\\')||username.includes('|')||username.includes('[')||username.includes(']')||username.includes('{')||username.includes('}')||username.includes(';')||username.includes(':')||username.includes('\'')||username.includes('"')||username.includes('`')||username.includes('~')){
+         }
+        else{
+            this._username=username
+        }     
+    }
+    get username():string{
+        return this._username
+    }
+
+    get password():string{
+        return this._password
+    }
+    set password(password:string)
+    {
+        if(password.length>8){
+            this._password=password
+        }    
+    }
+
+    set email(email:string){
+        const test=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if(test.test(email))
+            this._email=email
+    }
+    get email():string{
+        return this._email
+    }
+
+    get profilePicture():string{
+        return this._profilePicture
+    }
+    set profilePicture(picture:string){
+        if(this._isValidURL(picture))
+            this._profilePicture=picture
+    }
+
+    get isActive():boolean{
+        return this._isActive
+    }
+    set isActive(active:boolean){
+        this._isActive=active
+    }
+
+    get birthDate():Date{
+        return this._birthDate
+    }
+    set birthDate(date:Date){
+        const today=new Date()
+        if(date<today||date.getFullYear()>=13)
+            this._birthDate=date
+    }
+
+    get lastLogin():Date{
+        return this._lastLogin
+    }
+    set lastLogin(date:Date){
+        if(date>this._lastLogin)
+            this._lastLogin=date
+    }
+
+    get age():number{
+        const today =new Date()
+        return today.getFullYear()-this._birthDate.getFullYear()
+    }
+    get isAdult():boolean{
+        if(this.age>=18)
+            return true;
+        return false;
+    }
+    /*get accountAge():number{
+    }*/
+    get passwordStrength():string{
+        return this._calculatePasswordStrength(this._password);
+    }
+    get canLogin():boolean{
+        return !this._isBlocked
+    }
+
+    recordLogin(){
+        this._lastLogin=new Date()
+        this._loginAttempts=0
+    }
+    recordFailedLogin(){
+        this._loginAttempts++
+        if(this._loginAttempts==5)
+            this._isBlocked=true
+    }
+    set resetPassword(newPassword:string){
+        if(newPassword.length>8){
+            this._password=newPassword
+            this._isBlocked=false
+        }
+    }
+    private _hashPassword(password:string){}
+    private _validateEmail(email:string):boolean{
+        const test=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if(test.test(email))
+            return true;
+        return false
+    }
+    private _isValidURL(url:string){
+        if(url.includes('.')||url.indexOf('.')==0||url.indexOf('.')==url.length-1)
+            return true;
+        return false;
+    }
+    private _calculatePasswordStrength(password:string):string{
+        if(this._password.length>16)
+            return 'strong'
+        else if(this._password.length>12)
+            return 'medium'
+        else return 'weak'
+    }
+}
+
+let konto=new UserProfile("nazwaaaaa","email@email.com","hasło0000000000",new Date(),"url.com")
+console.log(konto.age)
+console.log(konto.isAdult)
+console.log(konto.email)
+console.log(konto.username)
+console.log(konto.password)
+console.log(konto.isActive)
+console.log(konto.passwordStrength)
+console.log(konto.profilePicture)
+console.log(konto.canLogin)
+console.log(konto.birthDate)
+
+konto.username="name3333333"
+console.log(konto.username)
+konto.username="a"
+console.log(konto.username)
+
+konto.password="haslo"
+console.log(konto.password)
+konto.password="Hasłoooooooo"
+console.log(konto.password)
+
+konto.email="1.2"
+console.log(konto.email)
+konto.email="example@email.com"
+console.log(konto.email)
+
+
+
+
+
+08. Zadanie 1
+
+class Dictionary{
+    [wyrazenie: string]:string;
+
+    addTranslation(word:string,translation:string):void{
+        if(word&&translation)
+            this[word]=translation;
+    }
+    getTranslation(word:string):string|undefined{
+        return this[word];
+    }
+    hasTranslation(word:string):boolean{
+        if(this[word])
+            return true;
+        return false;
+    }
+    removeTranslation(word:string):boolean{
+        if(this[word]){
+            this[word]=""
+            return true;
+        }
+        return false;
+    }
+    getAllWords():string[]|string{
+        return this.wyrazenie||"brak"
+    }
+} 
+
+
+
+
+09. Zadanie 1
+
+class Book{
+    title:string;
+    author:string;
+    pages:number;
+    private static _totalBooks:number=0;
+    private static _totalPages:number=0;
+    constructor(title:string,author:string,pages:number){
+        this.title=title;
+        this.pages=pages;
+        this.author=author;
+        Book._totalBooks+=1;
+        Book._totalPages+=pages;
+    }
+    public static getTotalBooks():number{
+        return Book._totalBooks;
+    }
+    public static getAveragePages():number{
+        return Book._totalPages/Book._totalBooks
+    }
+}
+
+const book1=new Book("Książka 1","autor A", 100)
+const book2=new Book("Książka 2","autor B",150)
+const book3=new Book("Książka 3","autor C",222)
+
+console.log(Book.getTotalBooks())
+console.log(Book.getAveragePages())
+
+
+
+
+
+09. Zadanie 2
+
+class Logger{
+    private static _totalLogs:number=0;
+    private static _errorCount:number=0;
+    private static _warningCount:number=0;
+    private static _infoCount:number=0;
+
+    public static logInfo(message:string):void{
+        console.log("Info: "+message, new Date())
+        Logger._infoCount++;
+        Logger._totalLogs++;
+    }
+    public static logError(message:string):void{
+        console.log("Error: "+message, new Date())
+        Logger._errorCount++;
+        Logger._totalLogs++;
+    }
+    public static logWarning(message:string):void{
+        console.log("Warning: "+message, new Date())
+        Logger._warningCount++;
+        Logger._totalLogs++;
+
+    }
+    public static getTotalLog():number{
+        return Logger._totalLogs;
+    }
+    public static getStatics():{total:number,errors:number,warnings:number, info:number}{
+        return {total:Logger._totalLogs,errors:Logger._errorCount,warnings:Logger._warningCount,info:Logger._infoCount};
+    }
+    static reset():void{
+        Logger._errorCount=0
+        Logger._infoCount=0
+        Logger._warningCount=0
+        Logger._totalLogs=0
+    }
+}
+
+console.log(Logger.logError("wystąpił błąd "))
+console.log(Logger.logWarning("ostrzerzenie "))
+console.log(Logger.logInfo("informacja "))
+console.log(Logger.logInfo("informacja x2 "))
+
+console.log(Logger.getStatics())
+
+Logger.reset();
+console.log(Logger.getStatics())
+
+
+
+
+
+10. Zadanie 1
+
+class Vehicle{
+    constructor(
+        public make:string,
+        public model:string,
+        public year:number
+    ){}
+    isRunning:boolean=false;
+    start():void{
+        this.isRunning=true;
+    }
+    stop():void{
+        this.isRunning=false;
+    }
+    getInfo():string{
+        return this.make+" "+this.model+", "+this.year
+    }
+}
+
+class Car extends Vehicle{
+    constructor(make:string, model:string, year:number,public doors:number, public fuelType:string){
+    super(make, model, year)
+    }
+    openTrunk():void{
+        
+    }
+}
+class Motorcycle extends Vehicle{
+    constructor(make:string,model:string,year:number,public hasWindshield:boolean,public engineSize:number){
+        super(make, model,year)
+    }
+    wheelie():void{
+        
+    }
+}
+
+
+
+
+
+
+10. Zadanie 2
+
+class Employee{
+    constructor(
+        public readonly id:number,
+        public firstName:string,
+        public lastName:string,
+        public email:string,
+        public salary:number,
+        public hireDate:Date
+    ){}
+    getFullName():string{
+        return this.firstName+" "+this.lastName
+    }
+    getYearsOfService():number{
+        return new Date().getFullYear()-this.hireDate.getFullYear()
+    }
+    giveRaise(percentage:number):void{
+        this.salary+=this.salary*percentage/100
+    }
+    getEmployeeInfo():string{
+        return "ID: "+this.id+", full name: "+this.firstName+" "+this.lastName+", email: "+this.email+", salary: "+this.salary+", hire date: "+this.hireDate;
+    }
+}
+
+class Manager extends Employee{
+    constructor(id:number, firstName:string, lastName:string,email:string,salary:number,hireDate:Date,public department:string,public teamSize:number){
+        super(id,firstName,lastName,email,salary,hireDate)
+    }
+
+    conductMeeting():void{
+        console.log("Prowadzi spotkanie")}
+    approveExpense(amount:number):boolean{
+        return amount<=10000&&amount>=0
+    }
+}
+
+class Developer extends Employee{
+    constructor(id:number, firstName:string, lastName:string,email:string,salary:number,hireDate:Date,public programmingLanguages:string[],public level:'Junior'|'Mid'|'Senior'){
+        super(id,firstName,lastName,email,salary,hireDate)
+    }
+    code():void{
+        console.log("Pisze kod")}
+    reviewCode():void{
+        console.log("Recenzuje kod")
+    }
+    addSkill(language:string):void{
+        if(language)
+            this.programmingLanguages.push(language)
+    }
+}
+
+let manager=new Manager(1,"Jan","Nowak","email@email.com",6000,new Date(),"department",4)
+let developer=new Developer(2,"Piotr","Nowakowski","przykladowy@email.com",7000,new Date(),["JavaScript","C++"],"Junior")
+
+manager.conductMeeting();
+console.log(manager.approveExpense(100))
+console.log(manager.approveExpense(200000))
+
+developer.code()
+developer.reviewCode()
+developer.addSkill("Python")
+
+
+
+
+
+
+
+11. Zadanie 1
+
+class Animal{
+    constructor(
+        public name:string,
+    ){}
+    makeSound():void{
+        console.log("Zwierzę wydaje dźwięk.")
+    }
+    move():void{
+        console.log("Zwierzę się porusza.")
+    }
+    introduce():void{
+        console.log(this.name)
+        this.makeSound()
+        this.move()
+    }
+}
+
+class Dog extends Animal{
+    constructor(name:string){
+        super(name)
+    }
+    override makeSound(): void {
+        console.log("Hau hau!")
+    }
+    override move(): void {
+        console.log("Pies biegnie na czterech łapach")
+    }
+}
+
+class Bird extends Animal{
+    constructor(name:string,public canFly:boolean){
+        super(name)
+    }
+
+    override makeSound(): void {
+        console.log("Ćwir ćwir!")
+    }
+    override move(): void {
+        if(this.canFly)
+            console.log("Ptak leci")
+        else console.log("Ptak skacze")
+    }
+}
+
+const zwierze=new Animal("Zwierzę")
+const pies=new Dog("Owczarek niemiecki")
+const ptak =new Bird("Gołąb",true)
+
+zwierze.introduce()
+pies.introduce()
+ptak.introduce()
+
+
+
+
+
+11. Zadanie 2
+
+class Payment{
+    constructor(
+        public amount:number,
+        public currency:string,
+        public date:Date
+    ){}
+
+    calculateFee():number{
+        return 0
+    }
+    getTotal():number{
+        return this.amount+this.calculateFee()
+    }
+    getPaymentInfo():string{
+        return "Kwota: "+this.amount+" "+this.currency+", opłata: "+this.calculateFee()+", data: "+this.date;
+    }
+    processPayment():void{
+        console.log("Przetwarzanie płatności...")
+    }
+}
+
+class CreditCardPayment extends Payment{
+    constructor(
+        amount:number,
+        currency:string,
+        date:Date,
+        public cardNumber:number,
+        public cardType:'Visa'|'MasterCard'|'AmEx'
+    ){
+        super(amount,currency,date)
+    }
+
+    override calculateFee(): number {
+        if(this.cardType=='AmEx')
+            return this.amount*3.5/100
+        return this.amount*2.5/100
+    }
+    override getPaymentInfo(): string {
+        return "Kwota: "+this.amount+" "+this.currency+", opłata: "+this.calculateFee()+", karta: "+this.cardType+", numer karty: "+this.cardNumber+", data: "+this.date;
+    }
+}
+
+class PayPalPayment extends Payment{
+    constructor(
+        amount:number,
+        currency:string,
+        date:Date,
+        public email:string
+    ){
+        super(amount,currency,date)
+    }
+
+    override calculateFee(): number {
+        return this.amount*1.8/100+5
+    }
+    override getPaymentInfo(): string {
+        return "Kwota: "+this.amount+" "+this.currency+", opłata: "+this.calculateFee()+", data: "+this.date;
+    }
+    override processPayment(): void {
+        const test=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if(test.test(this.email))
+            console.log("Zweryfikowano.")        
+    }
+}
+
+class BankTransferPayment extends Payment{
+    constructor(
+        amount:number,
+        currency:string,
+        date:Date,
+        public accountNumber:number,
+        public bankName:string
+    ){
+        super(amount,currency,date)
+    }
+
+    override calculateFee(): number {
+        if(this.amount>100)
+            return 0
+        else return 3
+    }
+    override getPaymentInfo(): string {
+        return "Kwota: "+this.amount+" "+this.currency+", opłata: "+this.calculateFee()+", data: "+this.date;
+    }
+    override processPayment(): void {
+        if(this.accountNumber)
+            console.log("Zweryfikowano.")
+    }
+}
+
+const platnoscKarta=new CreditCardPayment(100,"PLN",new Date(),1212,'MasterCard')
+const platnoscPayPal=new PayPalPayment(1000,"PLN",new Date(),"email@email.com")
+const platnoscPrzelewem=new BankTransferPayment(500,"PLN",new Date(),1212121212121212,"Bank Millennium")
+
+console.log(platnoscKarta.getPaymentInfo())
+console.log(platnoscPayPal.getPaymentInfo())
+console.log(platnoscPrzelewem.getPaymentInfo())
+
+
+
+
+
+
+12. Zadanie 1
+Problemy w poprzedmim kodzie: powtarzanie się kodu, mała jego czytelność
+
+interface Service{
+    send(message:string,receiver:string):void;
+}
+class SMSService implements Service{
+    send(message:string, receiver:string):void{
+        console.log(`Sending SMS to ${receiver}: ${message}`)
+    }
+}
+class EmailService implements Service{
+    send(message:string, receiver:string):void{
+        console.log(`Sending email to ${receiver}: ${message}`)
+    }
+}
+class NotificationManager{
+    sendEmail(message:string,recipient:string):void{
+        const emailService=new EmailService();
+        emailService.send(message,recipient)
+    }
+    sendSMS(message:string,phoneNumber:string):void{
+        const smsService=new SMSService();
+        smsService.send(message,phoneNumber)
+    }
+}
+
+korzyści tego rozwiązania: większa czytekność
+
+
+
+
+
+12. Zadanie 2
+
+abstract class Vehicle{
+    constructor(public marka:string, public model:string, public stawkaZaGodzine:number){}
+}
+class Car extends Vehicle{
+    constructor(marka:string, model:string, stawkaZaGodzine:number, public LiczbaDrzwi:number, public doplata:number){
+        super(marka,model,stawkaZaGodzine)
+    }
+}
+class Motorcycle extends Vehicle{
+    constructor(marka:string, model:string, stawkaZaGodzine:number, public doplata:number){
+        super(marka,model,stawkaZaGodzine)
+    }
+}
+class Bicycle extends Vehicle{
+    constructor(marka:string, model:string, stawkaZaGodzine:number, public znizka:number){
+        super(marka,model,stawkaZaGodzine)
+    }
+}
+class RentalCalculator{
+    koszt(pojazd:Vehicle, czasWynajeciaWGodzinach:number):number{
+        if(pojazd instanceof Car||pojazd instanceof Motorcycle)
+            return pojazd.doplata+pojazd.stawkaZaGodzine*czasWynajeciaWGodzinach
+        else if(pojazd instanceof Bicycle){
+            if(czasWynajeciaWGodzinach>4)
+                return pojazd.stawkaZaGodzine*czasWynajeciaWGodzinach-pojazd.znizka
+            return pojazd.stawkaZaGodzine*czasWynajeciaWGodzinach
+        }
+        return 0
+    }
+}
+
+const kalkulator=new RentalCalculator();
+const samochod=new Car("Marka1","Model1",60,4,5)
+const motor=new Motorcycle("Marka2","Model2",50,10)
+const rower=new Bicycle("Marka3","Model3",30,10)
+
+console.log("Cena za wynajecie samochodu: "+kalkulator.koszt(samochod,2))
+console.log("Cena za wynajecie motoru: "+kalkulator.koszt(motor,3))
+console.log("Cena za wynajecie roweru: "+kalkulator.koszt(rower,5))
