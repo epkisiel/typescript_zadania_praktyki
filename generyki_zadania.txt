@@ -1,0 +1,150 @@
+01. Zadanie 1
+
+pytanie 1: wiele podobnych klas, co może być ciężkie do utrzymania
+
+pytanie 2: dodanie kolejnego typu rekordu będzie oznaczało kolejną podobną klasę co będzie jeszcze cięższe w utrzymaniu
+
+pytanie 3: dzięki generycznemu rozwiązaniu można byłoby utworzyć jedną klasę
+
+
+01. Zadanie 2
+
+class cacheProduct{
+    constructor(public productId:string, public value:Product){}
+}
+class cacheUser{
+    constructor(public userId:string, public value:User){}
+}
+class cacheSession{
+    constructor(public sessionId:string, public value:SessionData){}
+}
+class cacheConfig{
+    constructor(public configKey:string, public value:ConfigValue){}
+}
+
+
+Problemy i ograniczenia takiego rozwiązania: długi i powtarzalny kod, mało elastyczny.
+Przy dodamiu 5 kolejnych takich typów, będzie potrzebne drugie tyle kodu.
+Wiele funkcjonalności byłoby trudnych przez bardzo niską elastyczność kodu.
+
+
+01. Zadanie 3
+
+pytanie 1: można by zaoszczędzić ok. 15 razy więcej linii kodu
+
+pyatanie 2:
+-dużo kodu
+-trudność w utrzymaniu
+-podatny na błędy
+-frustracja programistów
+-wiele duplikacji kodu
+
+pytanie 3: zespół będzie sfrustrowany, przez co spadnie motywacja i produktywność
+
+pytanie 4: kiedy wiadomo, że będą potrzebne podobne metody z różnymi typami i gdy wiadmowo, że znacznie uprości to kod oraz jego pisanie
+
+
+
+02. Zadanie 1
+
+class ProductInfo<T>{
+    constructor(public id:T, public name:string){}
+    getDisplayName():string{
+        return `[${this.id}] ${this.name}`
+    }
+    getId():T{
+        return this.id
+    }
+}
+
+type Typ={
+    idNumber:number;
+    idString:string;
+}
+const produkt1=new ProductInfo<number>(1, "produkt1")
+const produkt2=new ProductInfo<string>("2", "produkt2")
+const produkt3=new ProductInfo<Typ>({idNumber:3,idString:"3"}, "produkt3")
+
+console.log(produkt1.getId())
+console.log(produkt1.getDisplayName())
+
+console.log(produkt2.getId())
+console.log(produkt2.getDisplayName())
+
+console.log(produkt3.getId())
+console.log(produkt3.getDisplayName())
+
+
+03. Zadanie 1
+
+function getFirst<T>(array:T[]):T|undefined{
+    return array[0]
+}
+function  getLast<T>(array:T[]):T|undefined{
+    return array[array.length-1]
+}
+function isEmpty<T>(array:T[]):boolean{
+    if(array.length===0)
+        return true;
+    return false
+}
+
+type User={imie:string, wiek:number}
+const tablicaString=["a","b","c","d"]
+const tablicaNumber=[1,2,3,4]
+const tablicaUser:User[]=[{imie:"Anna",wiek:20},{imie:"Celina",wiek:35}]
+const tablica:undefined[]=[]
+
+console.log(getFirst<string>(tablicaString))
+console.log(getLast<string>(tablicaString))
+console.log(isEmpty<string>(tablicaString))
+
+console.log(getFirst<number>(tablicaNumber))
+console.log(getLast<number>(tablicaNumber))
+console.log(isEmpty<number>(tablicaNumber))
+
+console.log(getFirst<User>(tablicaUser))
+console.log(getLast<User>(tablicaUser))
+console.log(isEmpty<User>(tablicaUser))
+
+console.log(getFirst(tablica))
+console.log(getLast(tablica))
+console.log(isEmpty(tablica))
+
+
+
+04. Zadanie 1
+
+interface User{
+    id:number;
+    name:string;
+    email:string;
+}
+interface Product{
+    id:string;
+    name:string;
+    price:number;
+}
+interface ApiResponse<T>{
+    data:T;
+    success:boolean;
+    message:string;
+    timestamp:Date;
+}
+
+function createSuccessResponse<T>(data:T):ApiResponse<T>{
+    return {data:data,success:true,message:"success",timestamp:new Date()}
+}
+function createErrorResponse<T>(data:T):ApiResponse<T>{
+    return {data:data,success:false,message:"error",timestamp:new Date()}
+}
+
+const product:Product={id:"1",name:"product",price:5}
+const user:User={id:2,name:"Anna",email:"email@email.com"}
+console.log(createSuccessResponse(product))
+console.log(createErrorResponse(product))
+console.log(createSuccessResponse(user))
+console.log(createErrorResponse(user))
+
+console.log(user.id+", "+user.name+", "+user.email)
+console.log(product.id+', '+product.name+", "+product.price)
